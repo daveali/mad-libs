@@ -7,8 +7,8 @@
     Title="MadLibsApp">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="Mad Libs"
+        ContentTemplate="{DataTemplate local:StoryListPage}"
+        Route="stories" />
 
 </Shell>

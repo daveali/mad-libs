@@ -1,0 +1,175 @@
+[
+  {
+    "id": 1,
+    "title": "The Amazing Sloth",
+    "category": "Animals",
+    "template": "Once upon a time, there was a very [BLANK_1] sloth named [BLANK_2]. This sloth loved to [BLANK_3] in trees all day long. One morning, [BLANK_2] decided to [BLANK_4] across the entire jungle. The other animals were [BLANK_5] because sloths never move so fast. By sunset, [BLANK_2] had travelled a whole [BLANK_6], which took exactly three weeks.",
+    "blanks": [
+      {"position": 1, "hint": "Adjective (e.g., lazy, colorful)", "partOfSpeech": "adjective"},
+      {"position": 2, "hint": "A name for your sloth", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "Verb ending in -ing", "partOfSpeech": "verb"},
+      {"position": 4, "hint": "Verb (past tense)", "partOfSpeech": "verb"},
+      {"position": 5, "hint": "Adjective describing a feeling", "partOfSpeech": "adjective"},
+      {"position": 6, "hint": "Unit of measurement", "partOfSpeech": "noun"}
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Penguin's Big Day",
+    "category": "Animals",
+    "template": "[BLANK_1] was a penguin who dreamed of becoming a [BLANK_2]. Every evening, this brave bird would practice by [BLANK_3] on slippery ice. One day, a [BLANK_4] storm hit the arctic and [BLANK_1] got completely [BLANK_5]. Wearing nothing but a [BLANK_6] hat and some [BLANK_7] boots, this fearless penguin [BLANK_8] all the way to the North Pole. The polar bears were not happy about the new neighbour.",
+    "blanks": [
+      {"position": 1, "hint": "A name", "partOfSpeech": "noun"},
+      {"position": 2, "hint": "An occupation", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "Verb ending in -ing", "partOfSpeech": "verb"},
+      {"position": 4, "hint": "Adjective describing weather", "partOfSpeech": "adjective"},
+      {"position": 5, "hint": "Adjective (e.g., confused, delighted)", "partOfSpeech": "adjective"},
+      {"position": 6, "hint": "Something you'd find in a kitchen", "partOfSpeech": "noun"},
+      {"position": 7, "hint": "Adjective describing size or color", "partOfSpeech": "adjective"},
+      {"position": 8, "hint": "Verb (past tense) - mode of travel", "partOfSpeech": "verb"}
+    ]
+  },
+  {
+    "id": 3,
+    "title": "The Lost Treasure Map",
+    "category": "Adventure",
+    "template": "[BLANK_1] found a [BLANK_2] treasure map tucked inside an old book at the library. Without hesitation, they grabbed a [BLANK_3] and set off toward the [BLANK_4]. The journey was [BLANK_5] but exciting. After [BLANK_6] through mud and crawling under fences, our hero finally reached the spot. Buried [BLANK_7] under a [BLANK_8] rock was a chest full of [BLANK_9]s. It turned out to be the greatest discovery in [BLANK_10] history.",
+    "blanks": [
+      {"position": 1, "hint": "Your name", "partOfSpeech": "noun"},
+      {"position": 2, "hint": "Adjective describing appearance", "partOfSpeech": "adjective"},
+      {"position": 3, "hint": "Something you carry in a bag", "partOfSpeech": "noun"},
+      {"position": 4, "hint": "Place on a map", "partOfSpeech": "noun"},
+      {"position": 5, "hint": "Adjective (e.g., exhausting, bumpy)", "partOfSpeech": "adjective"},
+      {"position": 6, "hint": "Verb ending in -ing", "partOfSpeech": "verb"},
+      {"position": 7, "hint": "Adverb describing depth", "partOfSpeech": "adverb"},
+      {"position": 8, "hint": "Adjective describing size", "partOfSpeech": "adjective"},
+      {"position": 9, "hint": "Something small and shiny", "partOfSpeech": "noun"},
+      {"position": 10, "hint": "Your favourite colour", "partOfSpeech": "noun"}
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Mountain Climb",
+    "category": "Adventure",
+    "template": "The hiking team packed [BLANK_1] for breakfast and started their climb up Mount [BLANK_2]. Halfway up, they met a very [BLANK_3] goat who offered to guide them. The goat spoke [BLANK_4], which confused everyone. Suddenly, the sky turned [BLANK_5] and it began to rain [BLANK_6]. The team took shelter in a [BLANK_7] cave where they found a [BLANK_8] picnic left by someone else. They ate until their bellies were [BLANK_9], then finished the climb [BLANK_10] just in time for sunset.",
+    "blanks": [
+      {"position": 1, "hint": "A food you hate", "partOfSpeech": "noun"},
+      {"position": 2, "hint": "Your grandmother's name", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "Adjective (e.g., grumpy, musical)", "partOfSpeech": "adjective"},
+      {"position": 4, "hint": "A language or made-up word", "partOfSpeech": "noun"},
+      {"position": 5, "hint": "A colour", "partOfSpeech": "noun"},
+      {"position": 6, "hint": "Something that falls from the sky (but not rain)", "partOfSpeech": "noun"},
+      {"position": 7, "hint": "Adjective describing size or smell", "partOfSpeech": "adjective"},
+      {"position": 8, "hint": "Adjective (e.g., delicious, suspicious)", "partOfSpeech": "adjective"},
+      {"position": 9, "hint": "Adjective describing a feeling", "partOfSpeech": "adjective"},
+      {"position": 10, "hint": "Adverb (e.g., slowly, dramatically)", "partOfSpeech": "adverb"}
+    ]
+  },
+  {
+    "id": 5,
+    "title": "The Wizard's Mistake",
+    "category": "Fantasy",
+    "template": "Wizard [BLANK_1] was known for casting extremely [BLANK_2] spells. One Tuesday, the wizard meant to turn a mouse into a lion, but accidentally turned it into a giant [BLANK_3]. The creature roared [BLANK_4] and began [BLANK_5] through the castle. The king was [BLANK_6] and ordered his knights to fight with [BLANK_7]. Meanwhile, the wizard frantically searched for the [BLANK_8] potion in a tower filled with [BLANK_9]. In the end, the spell was reversed and the mouse was back to its [BLANK_10] self.",
+    "blanks": [
+      {"position": 1, "hint": "A silly name", "partOfSpeech": "noun"},
+      {"position": 2, "hint": "Adjective (e.g., powerful, backwards)", "partOfSpeech": "adjective"},
+      {"position": 3, "hint": "Something found in a bathroom", "partOfSpeech": "noun"},
+      {"position": 4, "hint": "An emotion", "partOfSpeech": "noun"},
+      {"position": 5, "hint": "Verb ending in -ing", "partOfSpeech": "verb"},
+      {"position": 6, "hint": "Adjective describing a reaction", "partOfSpeech": "adjective"},
+      {"position": 7, "hint": "Something harmless (e.g., feather pillows)", "partOfSpeech": "noun"},
+      {"position": 8, "hint": "Colour", "partOfSpeech": "noun"},
+      {"position": 9, "hint": "Plural noun", "partOfSpeech": "noun"},
+      {"position": 10, "hint": "Adjective (e.g., tiny, grateful)", "partOfSpeech": "adjective"}
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Dragon School",
+    "category": "Fantasy",
+    "template": "All [BLANK_1]-year-old dragons must attend breathing school in the kingdom of [BLANK_2]. First lesson: how to breathe [BLANK_3] without scorching your homework. Student [BLANK_4] was terrible at this and set fire to the [BLANK_5] on day one. The principal, a very [BLANK_6] dragon named Mrs. Smoke, made [BLANK_4] eat [BLANK_7] lunch every day as punishment. After [BLANK_8] months of practice, [BLANK_4] graduated with honours and became the school's first professional [BLANK_9].",
+    "blanks": [
+      {"position": 1, "hint": "A number (pick something ridiculous like 847)", "partOfSpeech": "noun"},
+      {"position": 2, "hint": "Your favourite ice cream flavour", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "An animal sound", "partOfSpeech": "noun"},
+      {"position": 4, "hint": "A name you would give a dragon", "partOfSpeech": "noun"},
+      {"position": 5, "hint": "Something in a classroom", "partOfSpeech": "noun"},
+      {"position": 6, "hint": "Adjective (e.g., tiny, strict)", "partOfSpeech": "adjective"},
+      {"position": 7, "hint": "A word describing taste", "partOfSpeech": "adjective"},
+      {"position": 8, "hint": "A number", "partOfSpeech": "noun"},
+      {"position": 9, "hint": "A job that involves fire", "partOfSpeech": "noun"}
+    ]
+  },
+  {
+    "id": 7,
+    "title": "The Substitute Teacher",
+    "category": "School",
+    "template": "When the regular teacher called in [BLANK_1], the substitute arrived wearing a [BLANK_2] wig and carrying a briefcase full of [BLANK_3]. The first rule was that everyone had to [BLANK_4] before entering the classroom. Math class involved counting [BLANK_5] while [BLANK_6] in circles. For science, the substitute mixed [BLANK_7] with [BLANK_8], which created a [BLANK_9] explosion. By 3 o'clock, every student had earned a gold star and the principal was [BLANK_10].",
+    "blanks": [
+      {"position": 1, "hint": "Adjective describing how you feel today", "partOfSpeech": "adjective"},
+      {"position": 2, "hint": "An animal name", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "Plural noun (something weird to carry)", "partOfSpeech": "noun"},
+      {"position": 4, "hint": "Verb - something silly to do", "partOfSpeech": "verb"},
+      {"position": 5, "hint": "Something difficult to count", "partOfSpeech": "noun"},
+      {"position": 6, "hint": "Verb ending in -ing", "partOfSpeech": "verb"},
+      {"position": 7, "hint": "A food or drink", "partOfSpeech": "noun"},
+      {"position": 8, "hint": "Something you find in a closet", "partOfSpeech": "noun"},
+      {"position": 9, "hint": "Adjective describing a colour or size", "partOfSpeech": "adjective"},
+      {"position": 10, "hint": "Verb ending in -ing (emotional reaction)", "partOfSpeech": "verb"}
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Field Trip Disaster",
+    "category": "School",
+    "template": "The class was supposed to visit the [BLANK_1], but the bus driver took a wrong turn at the [BLANK_2]. Instead of butterflies and flowers, they ended up in a [BLANK_3] swamp full of talking [BLANK_4]. The school mascot tried to lead the students out by [BLANK_5] [BLANK_6], which made things worse. After [BLANK_7] hours lost in the woods, the class found their way back covered in [BLANK_8] mud and smelling like [BLANK_9]. The principal said it was still an educational experience because they learned about [BLANK_10].",
+    "blanks": [
+      {"position": 1, "hint": "A place on a school field trip", "partOfSpeech": "noun"},
+      {"position": 2, "hint": "Something you find in a playground", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "Adjective (e.g., glittery, enormous)", "partOfSpeech": "adjective"},
+      {"position": 4, "hint": "Plural noun - an animal", "partOfSpeech": "noun"},
+      {"position": 5, "hint": "Verb ending in -ing", "partOfSpeech": "verb"},
+      {"position": 6, "hint": "A song title or made-up phrase", "partOfSpeech": "noun"},
+      {"position": 7, "hint": "A number (big)", "partOfSpeech": "noun"},
+      {"position": 8, "hint": "Adjective describing texture or colour", "partOfSpeech": "adjective"},
+      {"position": 9, "hint": "A food smell", "partOfSpeech": "noun"},
+      {"position": 10, "hint": "Something completely unrelated to biology", "partOfSpeech": "noun"}
+    ]
+  },
+  {
+    "id": 9,
+    "title": "The Magical Recipe",
+    "category": "Food",
+    "template": "Chef [BLANK_1] discovered an ancient recipe book buried under a pile of [BLANK_2]. The first dish required one cup of [BLANK_3], two tablespoons of [BLANK_4], and the tears of a [BLANK_5] chicken. After [BLANK_6] the mixture for exactly [BLANK_7] minutes, the kitchen filled with the smell of [BLANK_8]. When served to the royal family, the dish tasted [BLANK_9]. The chef was awarded a medal made entirely of [BLANK_10].",
+    "blanks": [
+      {"position": 1, "hint": "A famous person's last name", "partOfSpeech": "noun"},
+      {"position": 2, "hint": "Something old and smelly", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "An ingredient that definitely does not belong in food", "partOfSpeech": "noun"},
+      {"position": 4, "hint": "A condiment", "partOfSpeech": "noun"},
+      {"position": 5, "hint": "Adjective (e.g., emotional, dramatic)", "partOfSpeech": "adjective"},
+      {"position": 6, "hint": "Verb ending in -ing (cooking method)", "partOfSpeech": "verb"},
+      {"position": 7, "hint": "A very specific number", "partOfSpeech": "noun"},
+      {"position": 8, "hint": "Something that smells strong", "partOfSpeech": "noun"},
+      {"position": 9, "hint": "Adjective describing taste (be honest)", "partOfSpeech": "adjective"},
+      {"position": 10, "hint": "A food item you love", "partOfSpeech": "noun"}
+    ]
+  },
+  {
+    "id": 10,
+    "title": "The Championship Game",
+    "category": "Sports",
+    "template": "The [BLANK_1] team arrived at the stadium wearing [BLANK_2] socks and [BLANK_3] cleats. Their coach gave a [BLANK_4] pep talk that involved [BLANK_5] and yelling the word [BLANK_6] over and over. Halfway through the game, the star player tripped over a [BLANK_7] but somehow scored using only their [BLANK_8]. The crowd went [BLANK_9], cheering until they were completely [BLANK_10].",
+    "blanks": [
+      {"position": 1, "hint": "Adjective describing your team's mood", "partOfSpeech": "adjective"},
+      {"position": 2, "hint": "An animal name used as an adjective", "partOfSpeech": "noun"},
+      {"position": 3, "hint": "Colour or pattern", "partOfSpeech": "noun"},
+      {"position": 4, "hint": "Adjective (e.g., inspiring, confusing)", "partOfSpeech": "adjective"},
+      {"position": 5, "hint": "Verb ending in -ing", "partOfSpeech": "verb"},
+      {"position": 6, "hint": "Any word shouted in excitement", "partOfSpeech": "noun"},
+      {"position": 7, "hint": "Something unexpected on a sports field", "partOfSpeech": "noun"},
+      {"position": 8, "hint": "Body part (not hands or feet)", "partOfSpeech": "noun"},
+      {"position": 9, "hint": "Adjective describing a loud reaction", "partOfSpeech": "adjective"},
+      {"position": 10, "hint": "Adjective describing an exhausted state", "partOfSpeech": "adjective"}
+    ]
+  }
+]

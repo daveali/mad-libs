@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using MadLibsApp.Services;
+using MadLibsApp.Views;
 
 namespace MadLibsApp;
 
@@ -9,8 +10,11 @@ public partial class App : Application
 		InitializeComponent();
 	}
 
-	protected override Window CreateWindow(IActivationState? activationState)
+	protected override async void OnStart()
 	{
-		return new Window(new AppShell());
+		base.OnStart();
+
+		// Lazy initialization of the database happens when the service is first used
+		MainPage = new AppShell();
 	}
 }

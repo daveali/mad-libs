@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MadLibsApp.ViewModels"
+    xmlns:model="clr-namespace:MadLibsApp.Models"
+    x:Class="MadLibsApp.Views.StoryListPage"
+    Title="Mad Libs">
+
+    <Shell.TitleView>
+        <Grid BackgroundColor="{StaticResource Primary}">
+            <Label
+                Text="Mad Libs"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Category Filter Chips -->
+        <ScrollView
+            Grid.Row="0"
+            HorizontalScrollBarVisibility="Never"
+            VerticalScrollBarVisibility="Never"
+            Padding="16,12">
+            <HorizontalStackLayout Spacing="8">
+                <Button
+                    Text="All"
+                    Command="{Binding OnCategorySelectedCommand}"
+                    CommandParameter=""
+                    Style="{StaticResource CategoryChipStyle}" />
+                <Button
+                    Text="Animals"
+                    Command="{Binding OnCategorySelectedCommand}"
+                    CommandParameter="Animals"
+                    Style="{StaticResource CategoryChipStyle}" />
+                <Button
+                    Text="Adventure"
+                    Command="{Binding OnCategorySelectedCommand}"
+                    CommandParameter="Adventure"
+                    Style="{StaticResource CategoryChipStyle}" />
+                <Button
+                    Text="Fantasy"
+                    Command="{Binding OnCategorySelectedCommand}"
+                    CommandParameter="Fantasy"
+                    Style="{StaticResource CategoryChipStyle}" />
+                <Button
+                    Text="School"
+                    Command="{Binding OnCategorySelectedCommand}"
+                    CommandParameter="School"
+                    Style="{StaticResource CategoryChipStyle}" />
+                <Button
+                    Text="Food"
+                    Command="{Binding OnCategorySelectedCommand}"
+                    CommandParameter="Food"
+                    Style="{StaticResource CategoryChipStyle}" />
+                <Button
+                    Text="Sports"
+                    Command="{Binding OnCategorySelectedCommand}"
+                    CommandParameter="Sports"
+                    Style="{StaticResource CategoryChipStyle}" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Story Cards List -->
+        <RefreshView
+            Grid.Row="1"
+            IsRefreshing="{Binding IsLoading}"
+            Command="{Binding LoadStoriesCommand}">
+            <CollectionView
+                ItemsSource="{Binding Stories}"
+                SelectionMode="Single"
+                SelectionChanged="OnStorySelectionChanged">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Story">
+                        <Border
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeThickness="1"
+                            CornerRadius="12"
+                            Padding="16"
+                            Margin="16,0">
+                            <Border.Shadow>
+                                <Shadow
+                                    Radius="4"
+                                    Offset="0,2"
+                                    Opacity="0.1" />
+                            </Border.Shadow>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Title -->
+                                <Label
+                                    Grid.Column="0"
+                                    Grid.Row="0"
+                                    Text="{Binding Title}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+                                <!-- Category Badge -->
+                                <Border
+                                    Grid.Column="1"
+                                    Grid.Row="0"
+                                    BackgroundColor="{StaticResource Secondary}"
+                                    CornerRadius="8"
+                                    Padding="8,4"
+                                    HorizontalOptions="End">
+                                    <Label
+                                        Text="{Binding Category}"
+                                        FontSize="12"
+                                        TextColor="{StaticResource Tertiary}" />
+                                </Border>
+
+                                <!-- Blanks Count Hint -->
+                                <Label
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="2"
+                                    Grid.Row="1"
+                                    Text="{Binding Blanks.Count, StringFormat='{}{0} blanks'}"
+                                    FontSize="14"
+                                    TextColor="{StaticResource Gray500}"
+                                    Margin="0,4,0,0" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Spacing="8">
+                        <Label
+                            Text="No stories found"
+                            FontSize="16"
+                            TextColor="{StaticResource Gray500}"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="Try selecting a different category"
+                            FontSize="14"
+                            TextColor="{StaticResource Gray400}"
+                            HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator
+            Grid.Row="1"
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
+    </Grid>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Category Chip Style -->
+            <Style x:Key="CategoryChipStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Padding" Value="16,8" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="BorderWidth" Value="0" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>
