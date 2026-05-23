@@ -1,40 +1,78 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+
 namespace MadLibsApp.Data;
 
 using Microsoft.Maui.Storage;
 using SQLite;
-using MadLibsApp.Models;
+using Models;
 
 public class DatabaseService
 {
-    private SQLiteAsyncConnection? _database;
-    private static DatabaseService? _instance;
+	private SQLiteAsyncConnection? _database;
+	private static DatabaseService? _instance;
+	private readonly SQLiteAsyncConnection? _testConnection;
 
-    public static DatabaseService Instance => _instance ??= new DatabaseService();
+	public static DatabaseService Instance => _instance ??= new DatabaseService();
 
-    private DatabaseService() { }
+	public DatabaseService()
+	{
+	}
 
-    private async Task<SQLiteAsyncConnection> GetDatabaseAsync()
-    {
-        if (_database is not null)
-            return _database;
+	internal DatabaseService(SQLiteAsyncConnection connection)
+	{
+		_testConnection = connection;
+	}
 
-        var databasePath = Path.Combine(FileSystem.AppDataDirectory, "madlibs.db");
-        _database = new SQLiteAsyncConnection(databasePath);
+	private async Task<SQLiteAsyncConnection> GetDatabaseAsync()
+	{
+		if (_database is not null)
+		{
+			return _database;
+		}
 
-        await _database.CreateTableAsync<Story>();
-        await _database.CreateTableAsync<StoryBlank>();
-        await _database.CreateTableAsync<CompletedStory>();
+		var databasePath = Path.Combine(FileSystem.AppDataDirectory, "madlibs.db");
+		var dir = Path.GetDirectoryName(databasePath);
+		if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+		{
+			Directory.CreateDirectory(dir);
+		}
 
-        return _database;
-    }
+		_database = new SQLiteAsyncConnection(databasePath);
 
-    public async Task InitializeAsync()
-    {
-        await GetDatabaseAsync();
-    }
+		await _database.CreateTableAsync<Story>().ConfigureAwait(false);
+		await _database.CreateTableAsync<StoryBlank>().ConfigureAwait(false);
+		await _database.CreateTableAsync<CompletedStory>().ConfigureAwait(false);
 
-    public async Task<SQLiteAsyncConnection> GetConnectionAsync()
-    {
-        return await GetDatabaseAsync();
-    }
+		return _database;
+	}
+
+	public async Task InitializeAsync()
+	{
+		await GetConnectionAsync();
+	}
+
+	public async Task<SQLiteAsyncConnection> GetConnectionAsync()
+	{
+		if (_testConnection != null)
+		{
+			return _testConnection;
+		}
+
+		return await GetDatabaseAsync();
+	}
+}
+
+// Factory for creating a test database connection
+public static class TestDatabase
+{
+	public static async Task<SQLiteAsyncConnection> CreateConnectionAsync()
+	{
+		var conn = new SQLiteAsyncConnection($"file:memdb{Guid.NewGuid()}?mode=memory&cache=private");
+		await conn.CreateTableAsync<Story>();
+		await conn.CreateTableAsync<StoryBlank>();
+		await conn.CreateTableAsync<CompletedStory>();
+		return conn;
+	}
 }

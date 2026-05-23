@@ -17,19 +17,19 @@ public partial class PlayStoryViewModel : ViewModelBase
     public Dictionary<int, string>? CompletionData { get; private set; }
 
     [ObservableProperty]
-    partial Story CurrentStory { get; set; } = new();
+    public partial Story CurrentStory { get; set; } = new();
 
     [ObservableProperty]
-    partial ObservableCollection<BlankEntry> Blanks { get; set; } = new();
+    public partial ObservableCollection<BlankEntry> Blanks { get; set; } = new();
 
     [ObservableProperty]
-    partial int CurrentBlankIndex { get; set; }
+    public partial int CurrentBlankIndex { get; set; }
 
     [ObservableProperty]
-    partial string ProgressText { get; set; } = "";
+    public partial string ProgressText { get; set; } = "";
 
     [ObservableProperty]
-    partial bool ShowPrevious { get; set; }
+    public partial bool ShowPrevious { get; set; }
 
     public bool IsSubmitButtonVisible { get; set; }
 

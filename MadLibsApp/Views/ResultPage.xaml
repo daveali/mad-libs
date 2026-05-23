@@ -47,7 +47,7 @@
         <ScrollView
             Grid.Row="0"
             Padding="20"
-            VerticalScrollBarVisibility="Auto">
+            VerticalScrollBarVisibility="Default">
             <VerticalStackLayout Spacing="16">
                 <!-- Story Title -->
                 <Label

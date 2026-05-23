@@ -72,9 +72,9 @@
             <!-- Input Entry -->
             <Border
                 BackgroundColor="{StaticResource White}"
-                BorderColor="{StaticResource Gray300}"
-                BorderThickness="2"
-                CornerRadius="12"
+                Stroke="{StaticResource Gray300}"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 12"
                 Padding="16,12"
                 Margin="16,0">
                 <Entry

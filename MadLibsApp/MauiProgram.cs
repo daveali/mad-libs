@@ -2,6 +2,9 @@
 using MadLibsApp.Services;
 using MadLibsApp.ViewModels;
 using MadLibsApp.Views;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Maui.Controls.Hosting;
+using Microsoft.Maui.Hosting;
 
 namespace MadLibsApp;
 
@@ -28,32 +31,35 @@ public static class MauiProgram
 		return builder.Build();
 	}
 
-	private static MauiAppBuilder RegisterMauiServices(this MauiAppBuilder builder)
+	extension(MauiAppBuilder builder)
 	{
-		builder.Services.AddSingleton<IStoryService, StoryService>();
-		builder.Services.AddSingleton<IExportService, ExportService>();
-		return builder;
-	}
+		private MauiAppBuilder RegisterMauiServices()
+		{
+			builder.Services.AddSingleton<IStoryService, StoryService>();
+			builder.Services.AddSingleton<IExportService, ExportService>();
+			return builder;
+		}
 
-	private static MauiAppBuilder RegisterMauiViewModels(this MauiAppBuilder builder)
-	{
-		builder.Services.AddSingleton<StoryListViewModel>();
-		builder.Services.AddTransient<PlayStoryViewModel>();
-		builder.Services.AddTransient<ResultViewModel>();
-		return builder;
-	}
+		private MauiAppBuilder RegisterMauiViewModels()
+		{
+			builder.Services.AddSingleton<StoryListViewModel>();
+			builder.Services.AddTransient<PlayStoryViewModel>();
+			builder.Services.AddTransient<ResultViewModel>();
+			return builder;
+		}
 
-	private static MauiAppBuilder RegisterMauiViews(this MauiAppBuilder builder)
-	{
-		builder.Services.AddSingleton<StoryListPage>();
-		builder.Services.AddTransient<PlayStoryPage>();
-		builder.Services.AddTransient<ResultPage>();
-		return builder;
-	}
+		private MauiAppBuilder RegisterMauiViews()
+		{
+			builder.Services.AddSingleton<StoryListPage>();
+			builder.Services.AddTransient<PlayStoryPage>();
+			builder.Services.AddTransient<ResultPage>();
+			return builder;
+		}
 
-	private static MauiAppBuilder AddDebugLogging(this MauiAppBuilder builder)
-	{
-		builder.Logging.AddDebug();
-		return builder;
+		private MauiAppBuilder AddDebugLogging()
+		{
+			builder.Logging.AddDebug();
+			return builder;
+		}
 	}
 }

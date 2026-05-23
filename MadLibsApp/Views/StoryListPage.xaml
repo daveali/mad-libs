@@ -88,7 +88,7 @@
                             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
                             Stroke="{StaticResource Gray200}"
                             StrokeThickness="1"
-                            CornerRadius="12"
+                            StrokeShape="RoundRectangle 12"
                             Padding="16"
                             Margin="16,0">
                             <Border.Shadow>
@@ -120,14 +120,14 @@
                                 <Border
                                     Grid.Column="1"
                                     Grid.Row="0"
-                                    BackgroundColor="{StaticResource Secondary}"
-                                    CornerRadius="8"
+                                    BackgroundColor="{Binding Category, Converter={StaticResource CategoryColorConverter}}"
+                                    StrokeShape="RoundRectangle 8"
                                     Padding="8,4"
                                     HorizontalOptions="End">
                                     <Label
                                         Text="{Binding Category}"
                                         FontSize="12"
-                                        TextColor="{StaticResource Tertiary}" />
+                                        TextColor="White" />
                                 </Border>
 
                                 <!-- Blanks Count Hint -->

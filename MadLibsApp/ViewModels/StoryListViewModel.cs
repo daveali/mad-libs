@@ -57,7 +57,7 @@ public partial class StoryListViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    void OnCategorySelected(string category)
+   private void OnCategorySelected(string category)
     {
         SelectedCategory = category;
         ApplyFilter();

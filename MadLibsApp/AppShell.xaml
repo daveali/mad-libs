@@ -4,11 +4,12 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:MadLibsApp"
+    xmlns:views="clr-namespace:MadLibsApp.Views"
     Title="MadLibsApp">
 
     <ShellContent
         Title="Mad Libs"
-        ContentTemplate="{DataTemplate local:StoryListPage}"
+        ContentTemplate="{DataTemplate views:StoryListPage}"
         Route="stories" />
 
 </Shell>

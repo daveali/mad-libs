@@ -1,0 +1,11 @@
+## Mac
+.DS_Store
+
+## JetBrains
+.idea/
+*.sln.DotSettings.user
+Folder.DotSettings.user
+
+## .NET / MAUI
+**/bin/
+**/obj/

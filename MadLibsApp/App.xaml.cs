@@ -9,12 +9,10 @@ public partial class App : Application
 	{
 		InitializeComponent();
 	}
-
-	protected override async void OnStart()
+	
+	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		base.OnStart();
-
-		// Lazy initialization of the database happens when the service is first used
-		MainPage = new AppShell();
+		// This is where you now define your root page
+		return new Window(new AppShell());
 	}
 }
