@@ -6,8 +6,7 @@ using System.Collections.Generic;
 [Table("stories")]
 public class Story
 {
-    [PrimaryKey, AutoIncrement]
-    public int Id { get; set; }
+    [PrimaryKey] [AutoIncrement] public int Id { get; set; }
 
     public string Title { get; set; } = string.Empty;
 
@@ -15,6 +14,5 @@ public class Story
 
     public string Template { get; set; } = string.Empty;
 
-    [Ignore]
-    public List<StoryBlank> Blanks { get; set; } = new();
+    [Ignore] public List<StoryBlank> Blanks { get; set; } = new();
 }

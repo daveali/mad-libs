@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
+
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:vm="clr-namespace:MadLibsApp.ViewModels"
     x:Class="MadLibsApp.Views.PlayStoryPage"
     Title="Play Story">
 
@@ -113,7 +113,7 @@
                 Text="Submit"
                 Margin="8,0,0,0">
                 <Button.Triggers>
-                    <DataTrigger Binding="{Binding IsSubmitButtonVisible}" Value="False">
+                    <DataTrigger TargetType="Button" Binding="{Binding IsSubmitButtonVisible}" Value="False">
                         <Setter Property="Text" Value="Next" />
                         <Setter Property="Command" Value="{Binding NextCommand}" />
                     </DataTrigger>

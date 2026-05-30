@@ -5,54 +5,56 @@ namespace MadLibsApp.Tests.ViewModels;
 /// <summary>
 /// Concrete implementation for testing ViewModelBase since it's abstract.
 /// </summary>
-public class TestableViewModel : ViewModelBase { }
+public class TestableViewModel : ViewModelBase
+{
+}
 
 public class ViewModelBaseTests
 {
-       [Fact]
+    [Fact]
     public void Constructor_IsBusy_DefaultIsFalse()
-         {
-            // Act
+    {
+        // Act
         var vm = new TestableViewModel();
 
-            // Assert
+        // Assert
         vm.IsBusy.Should().BeFalse();
-         }
+    }
 
-       [Fact]
+    [Fact]
     public void IsBusy_CanBeSetToTrue()
-         {
-            // Arrange
+    {
+        // Arrange
         var vm = new TestableViewModel();
 
-            // Act
+        // Act
         vm.IsBusy = true;
 
-            // Assert
+        // Assert
         vm.IsBusy.Should().BeTrue();
-         }
+    }
 
-       [Fact]
+    [Fact]
     public void IsBusy_CanBeSetToFalse()
-         {
-            // Arrange
+    {
+        // Arrange
         var vm = new TestableViewModel();
         vm.IsBusy = true;
 
-            // Act
+        // Act
         vm.IsBusy = false;
 
-            // Assert
+        // Assert
         vm.IsBusy.Should().BeFalse();
-         }
+    }
 
-       [Fact]
+    [Fact]
     public void ViewModelBase_InheritsFromObservableObject()
-         {
-            // Act
+    {
+        // Act
         var vm = new TestableViewModel();
 
-            // Assert
+        // Assert
         vm.Should().BeAssignableTo<CommunityToolkit.Mvvm.ComponentModel.ObservableObject>();
-         }
+    }
 }

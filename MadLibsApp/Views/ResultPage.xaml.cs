@@ -1,19 +1,19 @@
-namespace MadLibsApp.Views;
-
 using System.Text.Json;
 using MadLibsApp.Services;
 using MadLibsApp.ViewModels;
 using Microsoft.Maui.Controls;
 
+namespace MadLibsApp.Views;
+
 public partial class ResultPage : ContentPage
 {
     private readonly ResultViewModel _viewModel;
 
-    public ResultPage(IStoryService storyService, IExportService exportService)
+    public ResultPage(IStoryService storyService, IExportService exportService, ResultViewModel viewModel)
     {
         InitializeComponent();
-        _viewModel = new ResultViewModel(storyService, exportService);
-        BindingContext = _viewModel;
+        _viewModel = viewModel;
+        BindingContext = viewModel;
     }
 
     protected override async void OnAppearing()
@@ -36,31 +36,22 @@ public partial class ResultPage : ContentPage
                     .ToDictionary(p => p[0], p => Uri.UnescapeDataString(p[1]));
 
                 if (parameters.TryGetValue("storyId", out var storyIdStr) && int.TryParse(storyIdStr, out var id))
-                {
                     storyId = id;
-                }
                 if (parameters.TryGetValue("filledBlanks", out filledBlanksJson))
-                {
                     filledBlanksJson = Uri.UnescapeDataString(filledBlanksJson);
-                }
             }
         }
 
         if (storyId > 0 && !string.IsNullOrEmpty(filledBlanksJson))
-        {
             try
             {
                 var filledBlanks = JsonSerializer.Deserialize<Dictionary<int, string>>(filledBlanksJson);
-                if (filledBlanks != null)
-                {
-                    await _viewModel.InitAsync(storyId, filledBlanks);
-                }
+                if (filledBlanks != null) await _viewModel.InitAsync(storyId, filledBlanks);
             }
             catch
             {
                 // Silently fail if JSON parsing fails
             }
-        }
     }
 
     private async void OnPlayAnotherClicked(object sender, EventArgs e)

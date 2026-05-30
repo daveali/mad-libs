@@ -5,279 +5,287 @@ namespace MadLibsApp.Tests.Data;
 
 public class StoryRepositoryTests
 {
-	[Fact]
+    [Fact]
     public async Task GetStoriesAsync_EmptyDb_ReturnsEmptyList()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
 
-          // Act
+        // Act
         var stories = await repo.GetStoriesAsync();
 
-          // Assert
+        // Assert
         stories.Should().BeEmpty();
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task InsertStoryAsync_ThenGetStories_ReturnsInsertedStory()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
-        var story = new Story { Title = "Test Story", Category = "Adventure", Template = "Once there was a [BLANK_1]." };
+        var story = new Story
+            { Title = "Test Story", Category = "Adventure", Template = "Once there was a [BLANK_1]." };
 
-          // Act
+        // Act
         var insertedId = await repo.InsertStoryAsync(story);
         var stories = await repo.GetStoriesAsync();
 
-          // Assert
+        // Assert
         insertedId.Should().BeGreaterThan(0);
         stories.Should().ContainSingle();
         stories[0].Title.Should().Be("Test Story");
         stories[0].Category.Should().Be("Adventure");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetStoryAsync_ExistingStory_ReturnsStory()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         var story = new Story { Title = "Specific Story", Category = "Fantasy" };
         var id = await repo.InsertStoryAsync(story);
 
-          // Act
+        // Act
         var result = await repo.GetStoryAsync(id);
 
-          // Assert
+        // Assert
         result.Should().NotBeNull();
         result!.Title.Should().Be("Specific Story");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetStoryAsync_NonExistingStory_ReturnsNull()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
 
-          // Act
+        // Act
         var result = await repo.GetStoryAsync(9999);
 
-          // Assert
+        // Assert
         result.Should().BeNull();
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetStoriesByCategoryAsync_MatchingCategory_ReturnsFiltered()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         await repo.InsertStoryAsync(new Story { Title = "A1", Category = "Animals" });
         await repo.InsertStoryAsync(new Story { Title = "Adv1", Category = "Adventure" });
         await repo.InsertStoryAsync(new Story { Title = "A2", Category = "Animals" });
 
-          // Act
+        // Act
         var result = await repo.GetStoriesByCategoryAsync("Animals");
 
-          // Assert
+        // Assert
         result.Should().HaveCount(2);
         result.Should().OnlyContain(s => s.Category == "Animals");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetStoriesByCategoryAsync_NoMatch_ReturnsEmpty()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         await repo.InsertStoryAsync(new Story { Title = "A1", Category = "Animals" });
 
-          // Act
+        // Act
         var result = await repo.GetStoriesByCategoryAsync("Fantasy");
 
-          // Assert
+        // Assert
         result.Should().BeEmpty();
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task InsertBlankAsync_ThenGetBlanks_ReturnsBlank()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         var storyId = await repo.InsertStoryAsync(new Story { Title = "Test" });
         var blank = new StoryBlank { StoryId = storyId, Position = 0, Hint = "A noun", PartOfSpeech = "noun" };
 
-          // Act
+        // Act
         var inserted = await repo.InsertBlankAsync(blank);
         var blanks = await repo.GetBlanksForStoryAsync(storyId);
 
-          // Assert
+        // Assert
         inserted.Should().BeGreaterThan(0);
         blanks.Should().ContainSingle();
         blanks[0].Hint.Should().Be("A noun");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetBlanksForStoryAsync_OrderedByPosition()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         var storyId = await repo.InsertStoryAsync(new Story { Title = "Test" });
 
-         // Insert blanks out of order
-        await repo.InsertBlankAsync(new StoryBlank { StoryId = storyId, Position = 2, Hint = "Third", PartOfSpeech = "noun" });
-        await repo.InsertBlankAsync(new StoryBlank { StoryId = storyId, Position = 0, Hint = "First", PartOfSpeech = "noun" });
-        await repo.InsertBlankAsync(new StoryBlank { StoryId = storyId, Position = 1, Hint = "Second", PartOfSpeech = "noun" });
+        // Insert blanks out of order
+        await repo.InsertBlankAsync(new StoryBlank
+            { StoryId = storyId, Position = 2, Hint = "Third", PartOfSpeech = "noun" });
+        await repo.InsertBlankAsync(new StoryBlank
+            { StoryId = storyId, Position = 0, Hint = "First", PartOfSpeech = "noun" });
+        await repo.InsertBlankAsync(new StoryBlank
+            { StoryId = storyId, Position = 1, Hint = "Second", PartOfSpeech = "noun" });
 
-          // Act
+        // Act
         var blanks = await repo.GetBlanksForStoryAsync(storyId);
 
-          // Assert
+        // Assert
         blanks.Should().HaveCount(3);
         blanks[0].Hint.Should().Be("First");
         blanks[1].Hint.Should().Be("Second");
         blanks[2].Hint.Should().Be("Third");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task SaveCompletedStoryAsync_ThenGet_ReturnsCompletedStory()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         var completed = new CompletedStory
-          {
+        {
             StoryId = 1,
             Title = "The Amazing Sloth",
             FilledBlanks = "{0:\"lazy\",1:\"Speedy\"}",
             FinalText = "Once there was a lazy sloth named Speedy."
-          };
+        };
 
-          // Act
+        // Act
         var inserted = await repo.SaveCompletedStoryAsync(completed);
         var result = await repo.GetCompletedStoriesAsync();
 
-          // Assert
+        // Assert
         inserted.Should().BeGreaterThan(0);
         result.Should().ContainSingle();
         result[0].Title.Should().Be("The Amazing Sloth");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetCompletedStoriesAsync_OrderedNewestFirst()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
 
-        await repo.SaveCompletedStoryAsync(new CompletedStory { StoryId = 1, Title = "Old", CreatedAt = DateTime.UtcNow.AddHours(-2) });
-        await repo.SaveCompletedStoryAsync(new CompletedStory { StoryId = 2, Title = "New", CreatedAt = DateTime.UtcNow });
+        await repo.SaveCompletedStoryAsync(new CompletedStory
+            { StoryId = 1, Title = "Old", CreatedAt = DateTime.UtcNow.AddHours(-2) });
+        await repo.SaveCompletedStoryAsync(new CompletedStory
+            { StoryId = 2, Title = "New", CreatedAt = DateTime.UtcNow });
 
-          // Act
+        // Act
         var result = await repo.GetCompletedStoriesAsync();
 
-          // Assert
+        // Assert
         result.Should().HaveCount(2);
         result[0].Title.Should().Be("New");
         result[1].Title.Should().Be("Old");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetCompletedStoryAsync_ExistingId_ReturnsStory()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         var id = await repo.SaveCompletedStoryAsync(new CompletedStory { StoryId = 1, Title = "Find Me" });
 
-          // Act
+        // Act
         var result = await repo.GetCompletedStoryAsync(id);
 
-          // Assert
+        // Assert
         result.Should().NotBeNull();
         result!.Title.Should().Be("Find Me");
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetCompletedStoryAsync_NonExistingId_ReturnsNull()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
 
-          // Act
+        // Act
         var result = await repo.GetCompletedStoryAsync(9999);
 
-          // Assert
+        // Assert
         result.Should().BeNull();
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task DeleteCompletedStoryAsync_RemovesStory()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         var id = await repo.SaveCompletedStoryAsync(new CompletedStory { StoryId = 1, Title = "Delete Me" });
 
-          // Act
+        // Act
         var deleted = await repo.DeleteCompletedStoryAsync(id);
         var result = await repo.GetCompletedStoryAsync(id);
 
-          // Assert
+        // Assert
         deleted.Should().BeGreaterThan(0);
         result.Should().BeNull();
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task HasStoriesAsync_NoStories_ReturnsFalse()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
 
-          // Act
+        // Act
         var hasStories = await repo.HasStoriesAsync();
 
-          // Assert
+        // Assert
         hasStories.Should().BeFalse();
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task HasStoriesAsync_HasStories_ReturnsTrue()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         await repo.InsertStoryAsync(new Story { Title = "Test" });
 
-          // Act
+        // Act
         var hasStories = await repo.HasStoriesAsync();
 
-          // Assert
+        // Assert
         hasStories.Should().BeTrue();
-       }
+    }
 
-	[Fact]
+    [Fact]
     public async Task GetStories_IncludesBlanks()
-       {
-          // Arrange
+    {
+        // Arrange
         var connection = await TestDatabase.CreateConnectionAsync();
         var repo = new StoryRepository(connection);
         var storyId = await repo.InsertStoryAsync(new Story { Title = "Test" });
-        await repo.InsertBlankAsync(new StoryBlank { StoryId = storyId, Position = 0, Hint = "A noun", PartOfSpeech = "noun" });
-        await repo.InsertBlankAsync(new StoryBlank { StoryId = storyId, Position = 1, Hint = "A verb", PartOfSpeech = "verb" });
+        await repo.InsertBlankAsync(new StoryBlank
+            { StoryId = storyId, Position = 0, Hint = "A noun", PartOfSpeech = "noun" });
+        await repo.InsertBlankAsync(new StoryBlank
+            { StoryId = storyId, Position = 1, Hint = "A verb", PartOfSpeech = "verb" });
 
-          // Act
+        // Act
         var stories = await repo.GetStoriesAsync();
 
-          // Assert
+        // Assert
         stories.Should().ContainSingle();
         stories[0].Blanks.Should().HaveCount(2);
-       }
+    }
 }

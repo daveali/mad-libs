@@ -1,4 +1,3 @@
-
 using System;
 using Microsoft.Maui.Controls;
 
@@ -11,7 +10,8 @@ public class InvertedBoolConverter : IValueConverter
         return value is bool b && !b;
     }
 
-    public object? ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture)
+    public object? ConvertBack(object? value, Type targetType, object? parameter,
+        System.Globalization.CultureInfo culture)
     {
         return value is bool b && !b;
     }

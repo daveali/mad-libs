@@ -43,9 +43,6 @@ public class ItemSelectedBehavior : Behavior<CollectionView>
         var selectedItem = e.CurrentSelection.FirstOrDefault();
         collectionView.SelectedItem = null;
 
-        if (selectedItem is not null && Command?.CanExecute(selectedItem) == true)
-        {
-            Command.Execute(selectedItem);
-        }
+        if (selectedItem is not null && Command?.CanExecute(selectedItem) == true) Command.Execute(selectedItem);
     }
 }

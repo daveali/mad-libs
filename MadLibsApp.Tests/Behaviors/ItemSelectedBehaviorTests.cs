@@ -2,52 +2,51 @@ using System.Windows.Input;
 using MadLibsApp.Models;
 using MadLibsApp.Views;
 using Microsoft.Maui.Controls;
-
 using NSubstitute;
 
 namespace MadLibsApp.Tests.Behaviors;
 
 public class ItemSelectedBehaviorTests
 {
-         [Fact]
+    [Fact]
     public void Command_Property_CanBeGetAndSet()
-         {
-             // Arrange
+    {
+        // Arrange
         var behavior = new ItemSelectedBehavior();
         var command = Substitute.For<ICommand>();
 
-             // Act
+        // Act
         behavior.Command = command;
 
-             // Assert
+        // Assert
         behavior.Command.Should().BeSameAs(command);
-         }
+    }
 
-         [Fact]
+    [Fact]
     public void Command_Default_IsNull()
-         {
-             // Arrange & Act
+    {
+        // Arrange & Act
         var behavior = new ItemSelectedBehavior();
 
-             // Assert
+        // Assert
         behavior.Command.Should().BeNull();
-         }
+    }
 
-         [Fact]
+    [Fact]
     public void Behavior_ImplementsCorrectBaseType()
-         {
-             // Act
+    {
+        // Act
         var behavior = new ItemSelectedBehavior();
 
-             // Assert
+        // Assert
         behavior.Should().BeAssignableTo<Behavior<CollectionView>>();
-         }
+    }
 
-         [Fact]
+    [Fact]
     public void CommandProperty_IsBindableProperty()
-         {
-             // Act & Assert
+    {
+        // Act & Assert
         ItemSelectedBehavior.CommandProperty.Should().NotBeNull();
         ItemSelectedBehavior.CommandProperty.PropertyName.Should().Be("Command");
-         }
+    }
 }

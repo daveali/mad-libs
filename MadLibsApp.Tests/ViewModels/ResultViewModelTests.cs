@@ -8,54 +8,54 @@ namespace MadLibsApp.Tests.ViewModels;
 
 public class ResultViewModelTests
 {
-       [Fact]
+    [Fact]
     public void Constructor_DefaultValues_AreInitialized()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = new ExportServiceStub();
 
-            // Act
+        // Act
         var vm = new ResultViewModel(storyService, exportService);
 
-            // Assert
+        // Assert
         vm.Title.Should().BeEmpty();
         vm.FinalText.Should().BeEmpty();
         vm.IsLoading.Should().BeFalse();
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task InitAsync_ValidStory_PopulatesTitleAndFinalText()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = new ExportServiceStub();
 
         var story = new Story
-           {
+        {
             Id = 1,
             Title = "The Amazing Sloth",
             Template = "Once there was a [BLANK_0] sloth named [BLANK_1]."
-           };
+        };
         storyService.GetStoryAsync(1).Returns(Task.FromResult<Story?>(story));
 
         var vm = new ResultViewModel(storyService, exportService);
         var filledBlanks = new Dictionary<int, string> { { 0, "lazy" }, { 1, "Speedy" } };
 
-            // Act
+        // Act
         await vm.InitAsync(1, filledBlanks);
 
-            // Assert
+        // Assert
         vm.Title.Should().Be("The Amazing Sloth");
         vm.FinalText.Should().Contain("lazy");
         vm.FinalText.Should().Contain("Speedy");
         vm.IsLoading.Should().BeFalse();
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task InitAsync_NullStory_DoesNotCrash()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = new ExportServiceStub();
         storyService.GetStoryAsync(999).Returns(Task.FromResult<Story?>(null));
@@ -63,15 +63,15 @@ public class ResultViewModelTests
         var vm = new ResultViewModel(storyService, exportService);
         var filledBlanks = new Dictionary<int, string>();
 
-            // Act & Assert - should not throw
+        // Act & Assert - should not throw
         await vm.InitAsync(999, filledBlanks);
         vm.IsLoading.Should().BeFalse();
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task ShareTextCommand_CallsExportService()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = new ExportServiceStub();
 
@@ -82,17 +82,17 @@ public class ResultViewModelTests
         var filledBlanks = new Dictionary<int, string>();
         await vm.InitAsync(1, filledBlanks);
 
-            // Act
+        // Act
         await vm.ShareTextCommand.ExecuteAsync(null);
 
-            // Assert
+        // Assert
         exportService.TextShareCallCount.Should().Be(1);
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task ShareImageCommand_CallsExportService()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = new ExportServiceStub();
 
@@ -103,33 +103,33 @@ public class ResultViewModelTests
         var filledBlanks = new Dictionary<int, string>();
         await vm.InitAsync(1, filledBlanks);
 
-            // Act
+        // Act
         await vm.ShareImageCommand.ExecuteAsync(null);
 
-            // Assert
+        // Assert
         exportService.ImageShareCallCount.Should().Be(1);
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task BackCommand_DoesNotThrow()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = new ExportServiceStub();
         var vm = new ResultViewModel(storyService, exportService);
 
-            // Act & Assert - should not throw (Back is a no-op)
+        // Act & Assert - should not throw (Back is a no-op)
         vm.BackCommand.Execute(null);
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task ShareTextCommand_ExportThrows_DoesNotCrash()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = Substitute.For<IExportService>();
         exportService.ShareAsTextAsync(Arg.Any<string>(), Arg.Any<string>())
-             .Returns(Task.FromException(new Exception("Share failed")));
+            .Returns(Task.FromException(new Exception("Share failed")));
 
         var story = new Story { Id = 1, Title = "Test", Template = "text" };
         storyService.GetStoryAsync(1).Returns(Task.FromResult<Story?>(story));
@@ -137,18 +137,18 @@ public class ResultViewModelTests
         var vm = new ResultViewModel(storyService, exportService);
         await vm.InitAsync(1, new Dictionary<int, string>());
 
-            // Act & Assert - should not throw due to try/catch in ShareTextAsync
+        // Act & Assert - should not throw due to try/catch in ShareTextAsync
         await vm.ShareTextCommand.ExecuteAsync(null);
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task ShareImageCommand_ExportThrows_DoesNotCrash()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = Substitute.For<IExportService>();
         exportService.ShareAsImageAsync(Arg.Any<string>(), Arg.Any<string>())
-             .Returns(Task.FromException(new Exception("Share failed")));
+            .Returns(Task.FromException(new Exception("Share failed")));
 
         var story = new Story { Id = 1, Title = "Test", Template = "text" };
         storyService.GetStoryAsync(1).Returns(Task.FromResult<Story?>(story));
@@ -156,32 +156,32 @@ public class ResultViewModelTests
         var vm = new ResultViewModel(storyService, exportService);
         await vm.InitAsync(1, new Dictionary<int, string>());
 
-            // Act & Assert - should not throw due to try/catch in ShareImageAsync
+        // Act & Assert - should not throw due to try/catch in ShareImageAsync
         await vm.ShareImageCommand.ExecuteAsync(null);
-         }
+    }
 
-       [Fact]
+    [Fact]
     public async Task InitAsync_BuildsFinalTextCorrectly()
-         {
-            // Arrange
+    {
+        // Arrange
         var storyService = Substitute.For<IStoryService>();
         var exportService = new ExportServiceStub();
 
         var story = new Story
-           {
+        {
             Id = 1,
             Title = "Test",
             Template = "Hello [BLANK_0], welcome to [BLANK_1]!"
-           };
+        };
         storyService.GetStoryAsync(1).Returns(Task.FromResult<Story?>(story));
 
         var vm = new ResultViewModel(storyService, exportService);
         var filledBlanks = new Dictionary<int, string> { { 0, "World" }, { 1, "MadLibs" } };
 
-            // Act
+        // Act
         await vm.InitAsync(1, filledBlanks);
 
-            // Assert
+        // Assert
         vm.FinalText.Should().Be("Hello World, welcome to MadLibs!");
-         }
+    }
 }

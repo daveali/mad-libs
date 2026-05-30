@@ -5,11 +5,9 @@ using SQLite;
 [Table("story_blanks")]
 public class StoryBlank
 {
-    [PrimaryKey, AutoIncrement]
-    public int Id { get; set; }
+    [PrimaryKey] [AutoIncrement] public int Id { get; set; }
 
-    [Indexed]
-    public int StoryId { get; set; }
+    [Indexed] public int StoryId { get; set; }
 
     public int Position { get; set; }
 

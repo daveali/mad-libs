@@ -17,18 +17,18 @@ public class ExportServiceStub : IExportService
     public int ImageShareCallCount { get; private set; }
 
     public Task ShareAsTextAsync(string title, string storyText)
-      {
+    {
         TextShareCallCount++;
         LastTextTitle = title;
         LastTextBody = storyText;
         return Task.CompletedTask;
-      }
+    }
 
     public Task ShareAsImageAsync(string title, string storyText)
-      {
+    {
         ImageShareCallCount++;
         LastImageTitle = title;
         LastImageBody = storyText;
         return Task.CompletedTask;
-      }
+    }
 }

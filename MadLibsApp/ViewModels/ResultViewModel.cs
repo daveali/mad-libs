@@ -2,29 +2,17 @@ namespace MadLibsApp.ViewModels;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MadLibsApp.Services;
+using Services;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-public partial class ResultViewModel : ViewModelBase
+public partial class ResultViewModel(IStoryService storyService, IExportService exportService) : ViewModelBase
 {
-    private readonly IStoryService _storyService;
-    private readonly IExportService _exportService;
+    [ObservableProperty] private string _title = "";
 
-    [ObservableProperty]
-    private string _title = "";
+    [ObservableProperty] private string _finalText = "";
 
-    [ObservableProperty]
-    private string _finalText = "";
-
-    [ObservableProperty]
-    private bool _isLoading;
-
-    public ResultViewModel(IStoryService storyService, IExportService exportService)
-    {
-        _storyService = storyService;
-        _exportService = exportService;
-    }
+    [ObservableProperty] private bool _isLoading;
 
     public async Task InitAsync(int storyId, Dictionary<int, string> filledBlanks)
     {
@@ -32,7 +20,7 @@ public partial class ResultViewModel : ViewModelBase
         {
             IsLoading = true;
 
-            var story = await _storyService.GetStoryAsync(storyId);
+            var story = await storyService.GetStoryAsync(storyId);
             if (story == null)
                 return;
 
@@ -50,11 +38,11 @@ public partial class ResultViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    async Task ShareTextAsync()
+    private async Task ShareTextAsync()
     {
         try
         {
-            await _exportService.ShareAsTextAsync(Title, FinalText);
+            await exportService.ShareAsTextAsync(Title, FinalText);
         }
         catch
         {
@@ -63,11 +51,11 @@ public partial class ResultViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    async Task ShareImageAsync()
+    private async Task ShareImageAsync()
     {
         try
         {
-            await _exportService.ShareAsImageAsync(Title, FinalText);
+            await exportService.ShareAsImageAsync(Title, FinalText);
         }
         catch
         {
@@ -76,12 +64,12 @@ public partial class ResultViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    void Back()
+    private void Back()
     {
         // Caller handles navigation
     }
 
-    static string BuildFinalText(string template, Dictionary<int, string> filledBlanks)
+    private static string BuildFinalText(string template, Dictionary<int, string> filledBlanks)
     {
         var text = template;
         foreach (var kvp in filledBlanks)
@@ -89,6 +77,7 @@ public partial class ResultViewModel : ViewModelBase
             var placeholder = $"[BLANK_{kvp.Key}]";
             text = text.Replace(placeholder, kvp.Value);
         }
+
         return text;
     }
 }

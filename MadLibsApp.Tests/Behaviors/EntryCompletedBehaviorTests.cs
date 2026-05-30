@@ -7,45 +7,45 @@ namespace MadLibsApp.Tests.Behaviors;
 
 public class EntryCompletedBehaviorTests
 {
-        [Fact]
+    [Fact]
     public void Command_Property_CanBeGetAndSet()
-        {
-            // Arrange
+    {
+        // Arrange
         var behavior = new EntryCompletedBehavior();
         var command = Substitute.For<ICommand>();
 
-            // Act
+        // Act
         behavior.Command = command;
 
-            // Assert
+        // Assert
         behavior.Command.Should().BeSameAs(command);
-        }
+    }
 
-        [Fact]
+    [Fact]
     public void Command_Default_IsNull()
-        {
-            // Arrange & Act
+    {
+        // Arrange & Act
         var behavior = new EntryCompletedBehavior();
 
-            // Assert
+        // Assert
         behavior.Command.Should().BeNull();
-        }
+    }
 
-        [Fact]
+    [Fact]
     public void Behavior_ImplementsCorrectBaseType()
-        {
-            // Act
+    {
+        // Act
         var behavior = new EntryCompletedBehavior();
 
-            // Assert
+        // Assert
         behavior.Should().BeAssignableTo<Behavior<Entry>>();
-        }
+    }
 
-        [Fact]
+    [Fact]
     public void CommandProperty_IsBindableProperty()
-        {
-            // Act & Assert
+    {
+        // Act & Assert
         EntryCompletedBehavior.CommandProperty.Should().NotBeNull();
         EntryCompletedBehavior.CommandProperty.PropertyName.Should().Be("Command");
-        }
+    }
 }

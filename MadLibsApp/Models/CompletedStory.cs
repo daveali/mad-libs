@@ -7,11 +7,9 @@ using SQLite;
 [Table("completed_stories")]
 public class CompletedStory
 {
-    [PrimaryKey, AutoIncrement]
-    public int Id { get; set; }
+    [PrimaryKey] [AutoIncrement] public int Id { get; set; }
 
-    [Indexed]
-    public int StoryId { get; set; }
+    [Indexed] public int StoryId { get; set; }
 
     public string Title { get; set; } = string.Empty;
 

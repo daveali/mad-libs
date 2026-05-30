@@ -22,7 +22,8 @@ public class CategoryColorConverter : IValueConverter
         };
     }
 
-    public object? ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture)
+    public object? ConvertBack(object? value, Type targetType, object? parameter,
+        System.Globalization.CultureInfo culture)
     {
         throw new NotSupportedException();
     }

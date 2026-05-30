@@ -39,9 +39,6 @@ public class EntryCompletedBehavior : Behavior<Entry>
         if (sender is not Entry entry)
             return;
 
-        if (Command?.CanExecute(entry.Text) == true)
-        {
-            Command.Execute(entry.Text);
-        }
+        if (Command?.CanExecute(entry.Text) == true) Command.Execute(entry.Text);
     }
 }

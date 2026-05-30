@@ -1,41 +1,53 @@
-namespace MadLibsApp.Views;
-
 using System.Text.Json;
-using MadLibsApp.Services;
 using MadLibsApp.ViewModels;
 using Microsoft.Maui.Controls;
 
-public partial class PlayStoryPage : ContentPage
+namespace MadLibsApp.Views;
+
+// Implement IQueryAttributable to receive navigation parameters correctly
+public partial class PlayStoryPage : ContentPage, IQueryAttributable
 {
-    private readonly IStoryService _storyService;
-    private PlayStoryViewModel? _viewModel;
+    private readonly PlayStoryViewModel _viewModel;
 
-    // StoryId is passed as query parameter in navigation: //PlayStoryPage?storyId=1
-    public int StoryId { get; set; }
+    // StoryId is now set by the IQueryAttributable implementation
+    public int StoryId { get; private set; }
 
-    public PlayStoryPage(IStoryService storyService)
+    public PlayStoryPage(PlayStoryViewModel viewModel)
     {
         InitializeComponent();
-        _storyService = storyService;
+        _viewModel = viewModel;
+        BindingContext = viewModel;
     }
 
-    protected override async void OnAppearing()
+    // Implement IQueryAttributable to receive query parameters
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue("storyId", out var storyIdParam) && storyIdParam is string idString &&
+            int.TryParse(idString, out var id))
+        {
+            StoryId = id;
+        }
+        else
+        {
+            System.Diagnostics.Debug.WriteLine("Story ID not found or invalid in navigation parameters.");
+            StoryId = 0; // Set to 0 to trigger error handling in ViewModel
+        }
+
+        // Trigger the ViewModel initialization immediately upon receiving parameters
+        // Since we are in the View, we call InitAsync directly
+        Task.Run(async () => await _viewModel.InitAsync(StoryId));
+    }
+
+    protected override void OnAppearing()
     {
         base.OnAppearing();
-
-        _viewModel = new PlayStoryViewModel(_storyService);
-        BindingContext = _viewModel;
-
-        await _viewModel.InitAsync(StoryId);
-
+        // Note: Initialization is now handled in ApplyQueryAttributes,
+        // but we keep this for focus control if needed.
         WordEntry.Focus();
     }
 
     private async void OnEntryCompleted(object sender, EventArgs e)
     {
-        if (_viewModel == null)
-            return;
-
         if (_viewModel.IsSubmitButtonVisible)
         {
             await _viewModel.CompleteCommand.ExecuteAsync(null);
@@ -44,7 +56,7 @@ public partial class PlayStoryPage : ContentPage
             if (filledBlanks != null)
             {
                 var encodedJson = Uri.EscapeDataString(JsonSerializer.Serialize(filledBlanks));
-                await Shell.Current.GoToAsync($"//ResultPage?storyId={StoryId}&filledBlanks={encodedJson}");
+                await Shell.Current.GoToAsync($"ResultPage?storyId={StoryId}&filledBlanks={encodedJson}");
             }
         }
         else

@@ -7,142 +7,142 @@ namespace MadLibsApp.Tests.ViewModels;
 
 public class StoryListViewModelTests
 {
-	[Fact]
+    [Fact]
     public void Constructor_InitialProperties_AreDefault()
-          {
-             // Arrange
+    {
+        // Arrange
         var service = Substitute.For<IStoryService>();
 
-             // Act
+        // Act
         var vm = new StoryListViewModel(service);
 
-             // Assert
+        // Assert
         vm.Stories.Should().BeEmpty();
         vm.Categories.Should().BeEmpty();
         vm.SelectedCategory.Should().BeEmpty();
         vm.IsLoading.Should().BeFalse();
-          }
+    }
 
-	[Fact]
+    [Fact]
     public async Task LoadStoriesAsync_PopulatesStoriesAndCategories()
-          {
-             // Arrange
+    {
+        // Arrange
         var service = Substitute.For<IStoryService>();
         service.GetStoriesAsync().Returns(Task.FromResult(new List<Story>
-            {
-            new Story { Id = 1, Title = "Story A", Category = "Animals" },
-            new Story { Id = 2, Title = "Story B", Category = "Adventure" }
-            }));
+        {
+            new() { Id = 1, Title = "Story A", Category = "Animals" },
+            new() { Id = 2, Title = "Story B", Category = "Adventure" }
+        }));
         service.GetCategoriesAsync().Returns(Task.FromResult(new List<string> { "Animals", "Adventure" }));
 
         var vm = new StoryListViewModel(service);
 
-             // Act
+        // Act
         await vm.LoadStoriesCommand.ExecuteAsync(null);
 
-             // Assert
+        // Assert
         vm.Stories.Should().HaveCount(2);
         vm.Categories.Should().HaveCount(2);
         vm.IsLoading.Should().BeFalse();
-          }
+    }
 
-	[Fact]
+    [Fact]
     public async Task LoadStoriesAsync_SetsIsLoadingTrueThenFalse()
-          {
-             // Arrange
+    {
+        // Arrange
         var service = Substitute.For<IStoryService>();
         service.GetStoriesAsync().Returns(Task.FromResult(new List<Story>()));
         service.GetCategoriesAsync().Returns(Task.FromResult(new List<string>()));
 
         var vm = new StoryListViewModel(service);
 
-             // Act
+        // Act
         await vm.LoadStoriesCommand.ExecuteAsync(null);
 
-             // Assert - loading should end as false
+        // Assert - loading should end as false
         vm.IsLoading.Should().BeFalse();
-          }
+    }
 
-	[Fact]
+    [Fact]
     public async Task OnCategorySelected_EmptyString_ShowsAllStories()
-          {
-             // Arrange
+    {
+        // Arrange
         var service = Substitute.For<IStoryService>();
         service.GetStoriesAsync().Returns(Task.FromResult(new List<Story>
-            {
-            new Story { Id = 1, Category = "Animals" },
-            new Story { Id = 2, Category = "Adventure" }
-            }));
+        {
+            new() { Id = 1, Category = "Animals" },
+            new() { Id = 2, Category = "Adventure" }
+        }));
         service.GetCategoriesAsync().Returns(Task.FromResult(new List<string> { "Animals", "Adventure" }));
 
         var vm = new StoryListViewModel(service);
         await vm.LoadStoriesCommand.ExecuteAsync(null);
 
-             // Act - select empty string (All button)
+        // Act - select empty string (All button)
         vm.CategorySelectedCommand.Execute("");
 
-             // Assert
+        // Assert
         vm.SelectedCategory.Should().BeEmpty();
         vm.Stories.Should().HaveCount(2);
-          }
+    }
 
-	[Fact]
+    [Fact]
     public async Task OnCategorySelected_ValidCategory_FiltersStories()
-          {
-             // Arrange
+    {
+        // Arrange
         var service = Substitute.For<IStoryService>();
         service.GetStoriesAsync().Returns(Task.FromResult(new List<Story>
-            {
-            new Story { Id = 1, Category = "Animals" },
-            new Story { Id = 2, Category = "Adventure" },
-            new Story { Id = 3, Category = "Animals" }
-            }));
+        {
+            new() { Id = 1, Category = "Animals" },
+            new() { Id = 2, Category = "Adventure" },
+            new() { Id = 3, Category = "Animals" }
+        }));
         service.GetCategoriesAsync().Returns(Task.FromResult(new List<string> { "Animals", "Adventure" }));
 
         var vm = new StoryListViewModel(service);
         await vm.LoadStoriesCommand.ExecuteAsync(null);
 
-             // Act
+        // Act
         vm.CategorySelectedCommand.Execute("Animals");
 
-             // Assert
+        // Assert
         vm.SelectedCategory.Should().Be("Animals");
         vm.Stories.Should().HaveCount(2);
         vm.Stories.Should().OnlyContain(s => s.Category == "Animals");
-          }
+    }
 
-	[Fact]
+    [Fact]
     public async Task OnCategorySelected_NoMatch_ReturnsEmptyList()
-          {
-             // Arrange
+    {
+        // Arrange
         var service = Substitute.For<IStoryService>();
         service.GetStoriesAsync().Returns(Task.FromResult(new List<Story>
-            {
-            new Story { Id = 1, Category = "Animals" }
-            }));
+        {
+            new() { Id = 1, Category = "Animals" }
+        }));
         service.GetCategoriesAsync().Returns(Task.FromResult(new List<string>()));
 
         var vm = new StoryListViewModel(service);
         await vm.LoadStoriesCommand.ExecuteAsync(null);
 
-             // Act
+        // Act
         vm.CategorySelectedCommand.Execute("NonExistent");
 
-             // Assert
+        // Assert
         vm.Stories.Should().BeEmpty();
-          }
+    }
 
-	[Fact]
+    [Fact]
     public async Task LoadStoriesAsync_ServiceThrows_IsLoadingStillFalse()
-          {
-             // Arrange
+    {
+        // Arrange
         var service = Substitute.For<IStoryService>();
         service.GetCategoriesAsync().Returns(Task.FromException<List<string>>(new Exception("DB error")));
 
         var vm = new StoryListViewModel(service);
 
-             // Act & Assert - should not throw, loading should be false
+        // Act & Assert - should not throw, loading should be false
         await vm.LoadStoriesCommand.ExecuteAsync(null);
         vm.IsLoading.Should().BeFalse();
-          }
+    }
 }

@@ -1,5 +1,3 @@
-namespace MadLibsApp.Services;
-
 using MadLibsApp.Data;
 using MadLibsApp.Models;
 using SQLite;
@@ -8,27 +6,49 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
+using System.IO;
+using MadLibsApp.Services; // Added for File operations
+using Microsoft.Extensions.Logging; // Added for proper logging
 
 public class StoryService : IStoryService
 {
     private readonly StoryRepository _repository;
+    private readonly ILogger<StoryService> _logger; // Dependency injection for logging
     private List<Story>? _cachedStories;
+    private Task? _initializationTask;
 
-    // Primary constructor for DI with proper async initialization
-    public StoryService(SQLiteAsyncConnection database)
+    public StoryService(SQLiteAsyncConnection database, ILogger<StoryService> logger) // Updated constructor
     {
         _repository = new StoryRepository(database);
+        _logger = logger; // Assign logger
     }
-
-    // Parameterless constructor for backward compatibility during initialization
-    public StoryService() : this(DatabaseService.Instance.GetConnectionAsync().GetAwaiter().GetResult()) { }
 
     public async Task InitializeAsync()
     {
-        await DatabaseService.Instance.InitializeAsync();
+        if (_initializationTask != null)
+        {
+            await _initializationTask;
+            return;
+        }
+
+        _initializationTask = InitializeInternalAsync();
+        await _initializationTask;
+    }
+
+    private async Task InitializeInternalAsync()
+    {
+        try
+        {
+            await DatabaseService.Instance.InitializeAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Database initialization failed.");
+        }
 
         if (!await _repository.HasStoriesAsync())
         {
+            _logger.LogInformation("Database has no stories. Attempting to seed data.");
             await SeedStoriesAsync();
         }
     }
@@ -38,7 +58,9 @@ public class StoryService : IStoryService
         if (_cachedStories is not null)
             return _cachedStories;
 
+        await InitializeAsync();
         _cachedStories = await _repository.GetStoriesAsync();
+        _logger.LogInformation("Stories loaded: {Count}", _cachedStories.Count);
         return _cachedStories;
     }
 
@@ -60,7 +82,8 @@ public class StoryService : IStoryService
         return stories.Select(s => s.Category).Distinct().OrderBy(c => c).ToList();
     }
 
-    public async Task SaveCompletedStoryAsync(int storyId, string title, Dictionary<int, string> filledBlanks, string finalText)
+    public async Task SaveCompletedStoryAsync(int storyId, string title, Dictionary<int, string> filledBlanks,
+        string finalText)
     {
         var completed = new CompletedStory
         {
@@ -86,14 +109,48 @@ public class StoryService : IStoryService
 
     private async Task SeedStoriesAsync()
     {
-        await using var stream = await FileSystem.OpenAppPackageFileAsync("stories.json");
-        using var reader = new System.IO.StreamReader(stream);
-        var json = await reader.ReadToEndAsync();
-        var storyDtos = JsonSerializer.Deserialize<List<StoryDto>>(json);
+        List<StoryDto>? storyDtos = null;
+        var jsonContent = string.Empty;
+        var success = false;
 
-        if (storyDtos is null || storyDtos.Count == 0)
+        // --- DEVELOPMENT FALLBACK (Priority 1) ---
+        var localFilePath = "stories.json";
+        if (File.Exists(localFilePath))
+            try
+            {
+                jsonContent = await File.ReadAllTextAsync(localFilePath);
+                storyDtos = JsonSerializer.Deserialize<List<StoryDto>>(jsonContent);
+                _logger.LogInformation("Successfully loaded stories from local development file: {FileName}",
+                    localFilePath);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to read local stories.json.");
+            }
+        // --- PRODUCTION PATH (Priority 2) ---
+        else
+            try
+            {
+                await using var stream = await FileSystem.OpenAppPackageFileAsync("stories.json");
+                using var reader = new StreamReader(stream);
+                jsonContent = await reader.ReadToEndAsync();
+                storyDtos = JsonSerializer.Deserialize<List<StoryDto>>(jsonContent);
+                _logger.LogInformation("Successfully loaded stories from application package.");
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to load stories from app package.");
+            }
+
+        if (storyDtos is null || storyDtos.Count == 0 || !success)
+        {
+            _logger.LogWarning("No stories data could be loaded. Skipping seed.");
             return;
+        }
 
+        // --- DB Insertion Logic ---
         foreach (var dto in storyDtos)
         {
             var story = new Story
@@ -103,7 +160,6 @@ public class StoryService : IStoryService
                 Category = dto.Category,
                 Template = dto.Template
             };
-
             await _repository.InsertStoryAsync(story);
 
             foreach (var blankDto in dto.Blanks)

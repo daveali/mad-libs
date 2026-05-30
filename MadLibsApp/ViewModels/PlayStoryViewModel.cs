@@ -1,47 +1,32 @@
-namespace MadLibsApp.ViewModels;
-
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MadLibsApp.Models;
 using MadLibsApp.Services;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Threading.Tasks;
 
-public partial class PlayStoryViewModel : ViewModelBase
+namespace MadLibsApp.ViewModels;
+
+public partial class PlayStoryViewModel(IStoryService storyService) : ViewModelBase
 {
-    private readonly IStoryService _storyService;
     private List<StoryBlank>? _blanks;
 
     public Dictionary<int, string>? CompletionData { get; private set; }
 
-    [ObservableProperty]
-    public partial Story CurrentStory { get; set; } = new();
+    [ObservableProperty] public partial Story CurrentStory { get; set; } = new();
 
-    [ObservableProperty]
-    public partial ObservableCollection<BlankEntry> Blanks { get; set; } = new();
+    [ObservableProperty] public partial ObservableCollection<BlankEntry> Blanks { get; set; } = new();
 
-    [ObservableProperty]
-    public partial int CurrentBlankIndex { get; set; }
+    [ObservableProperty] public partial int CurrentBlankIndex { get; set; }
 
-    [ObservableProperty]
-    public partial string ProgressText { get; set; } = "";
+    [ObservableProperty] public partial string ProgressText { get; set; } = "";
 
-    [ObservableProperty]
-    public partial bool ShowPrevious { get; set; }
+    [ObservableProperty] public partial bool ShowPrevious { get; set; }
 
-    public bool IsSubmitButtonVisible { get; set; }
+    [ObservableProperty] public partial bool IsSubmitButtonVisible { get; set; }
 
-    [ObservableProperty]
-    partial double Progress { get; set; }
+    [ObservableProperty] private partial double Progress { get; set; }
 
     public BlankEntry? CurrentBlank => Blanks.Count > CurrentBlankIndex ? Blanks[CurrentBlankIndex] : null;
-
-    public PlayStoryViewModel(IStoryService storyService)
-    {
-        _storyService = storyService;
-    }
 
     public async Task InitAsync(int storyId)
     {
@@ -49,7 +34,10 @@ public partial class PlayStoryViewModel : ViewModelBase
         {
             IsBusy = true;
 
-            var story = await _storyService.GetStoryAsync(storyId);
+            // Ensure the StoryService has finished all background initialization (seeding/caching)
+            await storyService.InitializeAsync();
+
+            var story = await storyService.GetStoryAsync(storyId);
             if (story == null)
                 return;
 
@@ -69,9 +57,9 @@ public partial class PlayStoryViewModel : ViewModelBase
             CurrentBlankIndex = 0;
             UpdateUiState();
         }
-        catch
+        catch (Exception ex)
         {
-            // Silently fail
+            System.Diagnostics.Debug.WriteLine($"InitAsync failed: {ex.Message}");
         }
         finally
         {
@@ -80,7 +68,7 @@ public partial class PlayStoryViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    async Task NextAsync()
+    private async Task NextAsync()
     {
         var current = Blanks[CurrentBlankIndex];
         if (string.IsNullOrWhiteSpace(current.UserInput))
@@ -93,7 +81,7 @@ public partial class PlayStoryViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    async Task PreviousAsync()
+    private async Task PreviousAsync()
     {
         if (CurrentBlankIndex > 0)
         {
@@ -105,21 +93,18 @@ public partial class PlayStoryViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    async Task CompleteAsync()
+    private async Task CompleteAsync()
     {
         var current = Blanks[CurrentBlankIndex];
         if (string.IsNullOrWhiteSpace(current.UserInput))
             return;
 
         var filledBlanks = new Dictionary<int, string>();
-        foreach (var entry in Blanks)
-        {
-            filledBlanks[entry.BlankIndex] = entry.UserInput;
-        }
+        foreach (var entry in Blanks) filledBlanks[entry.BlankIndex] = entry.UserInput;
 
         CompletionData = filledBlanks;
 
-        await _storyService.SaveCompletedStoryAsync(
+        await storyService.SaveCompletedStoryAsync(
             CurrentStory.Id,
             CurrentStory.Title,
             filledBlanks,
@@ -127,12 +112,18 @@ public partial class PlayStoryViewModel : ViewModelBase
         );
     }
 
+    partial void OnBlanksChanged(ObservableCollection<BlankEntry> value)
+    {
+        OnPropertyChanged(nameof(CurrentBlank));
+    }
+
     partial void OnCurrentBlankIndexChanged(int value)
     {
         UpdateUiState();
+        OnPropertyChanged(nameof(CurrentBlank));
     }
 
-    void UpdateUiState()
+    private void UpdateUiState()
     {
         if (_blanks == null || _blanks.Count == 0)
             return;
@@ -143,7 +134,7 @@ public partial class PlayStoryViewModel : ViewModelBase
         IsSubmitButtonVisible = CurrentBlankIndex == total - 1;
     }
 
-    string BuildFinalText()
+    private string BuildFinalText()
     {
         var text = CurrentStory.Template;
         foreach (var entry in Blanks)
@@ -151,17 +142,42 @@ public partial class PlayStoryViewModel : ViewModelBase
             var placeholder = $"__{entry.BlankIndex + 1}__";
             text = text.Replace(placeholder, entry.UserInput);
         }
+
         return text;
     }
 }
 
-public partial class BlankEntry : ObservableObject
+public class BlankEntry : ObservableObject
 {
-    public int BlankIndex { get; set; }
+    private int _blankIndex;
 
-    public string Hint { get; set; } = "";
+    public int BlankIndex
+    {
+        get => _blankIndex;
+        set => SetProperty(ref _blankIndex, value);
+    }
 
-    public string PartOfSpeech { get; set; } = "";
+    private string _hint = "";
 
-    public string UserInput { get; set; } = "";
+    public string Hint
+    {
+        get => _hint;
+        set => SetProperty(ref _hint, value);
+    }
+
+    private string _partOfSpeech = "";
+
+    public string PartOfSpeech
+    {
+        get => _partOfSpeech;
+        set => SetProperty(ref _partOfSpeech, value);
+    }
+
+    private string _userInput = "";
+
+    public string UserInput
+    {
+        get => _userInput;
+        set => SetProperty(ref _userInput, value);
+    }
 }

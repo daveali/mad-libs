@@ -1,6 +1,6 @@
 namespace MadLibsApp.Services;
 
-using MadLibsApp.Models;
+using Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 

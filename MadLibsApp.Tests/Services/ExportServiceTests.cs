@@ -9,118 +9,118 @@ namespace MadLibsApp.Tests.Services;
 /// </summary>
 public class ExportServiceTests
 {
-     [Fact]
+    [Fact]
     public void Stub_IsValidExportService_ImplementsInterface()
-      {
-         // Act
+    {
+        // Act
         var stub = new ExportServiceStub();
 
-         // Assert
+        // Assert
         stub.Should().BeAssignableTo<IExportService>();
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsTextAsync_CapturesTitleAndBody()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act
+        // Act
         await service.ShareAsTextAsync("Test Title", "This is the story text.");
 
-         // Assert
+        // Assert
         service.LastTextTitle.Should().Be("Test Title");
         service.LastTextBody.Should().Be("This is the story text.");
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsTextAsync_IncrementsCallCount()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act
+        // Act
         await service.ShareAsTextAsync("Title", "Body");
         await service.ShareAsTextAsync("Title2", "Body2");
 
-         // Assert
+        // Assert
         service.TextShareCallCount.Should().Be(2);
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsImageAsync_CapturesTitleAndBody()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act
+        // Act
         await service.ShareAsImageAsync("Image Title", "Story content.");
 
-         // Assert
+        // Assert
         service.LastImageTitle.Should().Be("Image Title");
         service.LastImageBody.Should().Be("Story content.");
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsImageAsync_IncrementsCallCount()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act
+        // Act
         await service.ShareAsImageAsync("T1", "B1");
         await service.ShareAsImageAsync("T2", "B2");
         await service.ShareAsImageAsync("T3", "B3");
 
-         // Assert
+        // Assert
         service.ImageShareCallCount.Should().Be(3);
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsTextAsync_DoesNotAffectImageCount()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act
+        // Act
         await service.ShareAsTextAsync("Title", "Body");
 
-         // Assert
+        // Assert
         service.ImageShareCallCount.Should().Be(0);
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsImageAsync_DoesNotAffectTextCount()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act
+        // Act
         await service.ShareAsImageAsync("Title", "Body");
 
-         // Assert
+        // Assert
         service.TextShareCallCount.Should().Be(0);
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsTextAsync_WithEmptyStrings_AcceptsInput()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act & Assert - should not throw
+        // Act & Assert - should not throw
         await service.ShareAsTextAsync("", "");
         service.TextShareCallCount.Should().Be(1);
-      }
+    }
 
-     [Fact]
+    [Fact]
     public async Task ShareAsImageAsync_WithEmptyStrings_AcceptsInput()
-      {
-         // Arrange
+    {
+        // Arrange
         var service = new ExportServiceStub();
 
-         // Act & Assert - should not throw
+        // Act & Assert - should not throw
         await service.ShareAsImageAsync("", "");
         service.ImageShareCallCount.Should().Be(1);
-      }
+    }
 }
